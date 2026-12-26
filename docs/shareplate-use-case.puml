@@ -1,0 +1,88 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+actor "Donor" as Donor
+actor "NGO" as NGO
+actor "Volunteer" as Volunteer
+actor "Administrator" as Admin
+
+rectangle "SharePlate Food Redistribution System" {
+  usecase "Register account" as UC_Register
+  usecase "Log in / log out" as UC_Auth
+  usecase "Manage profile" as UC_Profile
+  usecase "View notifications" as UC_Notifications
+  usecase "Mark notifications read" as UC_Read
+
+  usecase "Create food donation" as UC_CreateDonation
+  usecase "Manage own donations" as UC_ManageDonation
+  usecase "Review NGO requests" as UC_ReviewRequests
+  usecase "Approve / reject request" as UC_Decide
+  usecase "Track donation requests" as UC_TrackDonation
+
+  usecase "Browse donation marketplace" as UC_Browse
+  usecase "Request a donation" as UC_Request
+  usecase "Track own requests" as UC_TrackRequest
+  usecase "Confirm food receipt" as UC_Confirm
+
+  usecase "Browse available delivery tasks" as UC_Tasks
+  usecase "Claim delivery task" as UC_Claim
+  usecase "Record pickup" as UC_Pickup
+  usecase "Record delivery" as UC_Deliver
+  usecase "Track assigned tasks" as UC_TrackTasks
+
+  usecase "View dashboard summary" as UC_Dashboard
+  usecase "Verify / reject NGO" as UC_Verify
+  usecase "View and search users" as UC_Users
+  usecase "Monitor donations" as UC_MonitorDonations
+  usecase "Monitor requests and deliveries" as UC_MonitorRequests
+  usecase "View analytics" as UC_Analytics
+}
+
+Donor --> UC_Register
+Donor --> UC_Auth
+Donor --> UC_Profile
+Donor --> UC_Notifications
+Donor --> UC_Read
+Donor --> UC_Dashboard
+Donor --> UC_CreateDonation
+Donor --> UC_ManageDonation
+Donor --> UC_ReviewRequests
+Donor --> UC_Decide
+Donor --> UC_TrackDonation
+
+NGO --> UC_Register
+NGO --> UC_Auth
+NGO --> UC_Profile
+NGO --> UC_Notifications
+NGO --> UC_Read
+NGO --> UC_Dashboard
+NGO --> UC_Browse
+NGO --> UC_Request
+NGO --> UC_TrackRequest
+NGO --> UC_Confirm
+
+Volunteer --> UC_Register
+Volunteer --> UC_Auth
+Volunteer --> UC_Profile
+Volunteer --> UC_Notifications
+Volunteer --> UC_Read
+Volunteer --> UC_Dashboard
+Volunteer --> UC_Tasks
+Volunteer --> UC_Claim
+Volunteer --> UC_Pickup
+Volunteer --> UC_Deliver
+Volunteer --> UC_TrackTasks
+
+Admin --> UC_Auth
+Admin --> UC_Dashboard
+Admin --> UC_Verify
+Admin --> UC_Users
+Admin --> UC_MonitorDonations
+Admin --> UC_MonitorRequests
+Admin --> UC_Analytics
+
+UC_Notifications .> UC_Read : <<extend>>
+@enduml
